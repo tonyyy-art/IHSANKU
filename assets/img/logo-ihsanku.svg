@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Logo IHSANKU">
+  <defs>
+    <linearGradient id="ihsankuGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#ihsankuGrad)"/>
+  <path d="M32 14L44 26L32 38L20 26L32 14Z" stroke="#ccfbf1" stroke-width="2.5" fill="rgba(255,255,255,0.12)"/>
+  <path d="M22 39C26 35 38 35 42 39V47C38 44 26 44 22 47V39Z" fill="#fbbf24"/>
+  <path d="M32 20L36.5 26L32 32L27.5 26L32 20Z" fill="#ffffff"/>
+</svg>

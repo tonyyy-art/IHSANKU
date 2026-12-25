@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id" data-base-path=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IHSANKU Web — Sistem Informasi Pesantren Terpadu</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/logo-ihsanku.svg">
+  <link rel="stylesheet" href="./assets/css/output.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-2.5">
+        <img src="./assets/img/logo-ihsanku.svg" alt="Logo IHSANKU" class="w-9 h-9 rounded-xl">
+        <div class="leading-tight">
+          <p class="font-bold text-slate-900 text-sm tracking-tight">IHSANKU</p>
+        </div>
+      </a>
+      <nav class="flex items-center gap-2" aria-label="Navigasi landing">
+        <a href="./pages/auth/demo-accounts.html" class="btn-secondary btn-sm">Akun Demo</a>
+        <a href="./pages/auth/login.html" class="btn-primary btn-sm">Masuk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-800 text-white py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-semibold text-teal-50">
+            HTML · Tailwind CSS Lokal · Vanilla JS
+          </span>
+          <h1 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+            Ekosistem Digital Pesantren dalam Satu Aplikasi Web
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-teal-100 leading-relaxed max-w-xl">
+            Versi web modular dari arsitektur <strong class="text-white">APP-IHSANKU</strong> dengan 5 peran lengkap: Santri, Wali Santri, Ustadz, Musyrif, dan Pimpinan — lengkap dengan halaman Akun Demo siap klik dan tanpa ketergantungan CDN.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="./pages/auth/demo-accounts.html" class="btn bg-amber-500 text-white hover:bg-amber-600 shadow-lg px-6 py-3">
+              Buka Halaman Akun Demo
+            </a>
+            <a href="./pages/auth/login.html" class="btn bg-white/15 border border-white/30 text-white hover:bg-white/25 px-6 py-3">
+              Halaman Login
+            </a>
+          </div>
+          <div class="mt-8 grid grid-cols-3 gap-4 max-w-md pt-6 border-t border-white/15 text-center sm:text-left">
+            <div><p class="text-2xl font-bold">5</p><p class="text-xs text-teal-200">Peran Utama</p></div>
+            <div><p class="text-2xl font-bold">44</p><p class="text-xs text-teal-200">Halaman HTML</p></div>
+            <div><p class="text-2xl font-bold">0</p><p class="text-xs text-teal-200">Dependensi CDN</p></div>
+          </div>
+        </div>
+
+        <div class="card p-6 bg-white text-slate-800 shadow-xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-teal-700 mb-3">Panduan Singkat (Onboarding)</p>
+          <div id="onboarding-box" class="min-h-[120px] flex items-center"></div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div id="onboarding-dots" class="flex items-center gap-1.5"></div>
+            <div class="flex gap-2">
+              <button type="button" id="onb-prev" class="btn-secondary btn-sm">Sebelumnya</button>
+              <button type="button" id="onb-next" class="btn-primary btn-sm">Lanjut</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Coba Langsung Setiap Role</h2>
+          <p class="text-sm text-slate-500 mt-1">Klik tombol di bawah untuk langsung masuk ke dashboard role terkait dengan data demo lokal.</p>
+        </div>
+        <a href="./pages/auth/demo-accounts.html" class="text-sm font-semibold text-teal-700 hover:underline">Lihat Kredensial Lengkap →</a>
+      </div>
+      <div id="landing-roles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="card p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-slate-900 text-white border-slate-800">
+        <div>
+          <span class="badge bg-teal-500/20 text-teal-300 border border-teal-500/30">Modul Pengembang</span>
+          <h2 class="text-lg font-bold mt-2">Lab Tahap 3 &amp; Tahap 4 Tersedia</h2>
+          <p class="text-xs text-slate-300 mt-1">Uji simulasi antrean Offline Sync, inspeksi token lokal, serta audit performa, aksesibilitas, dan keamanan.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a href="./pages/shared/tahap3-lab.html" class="btn bg-teal-600 text-white hover:bg-teal-500 btn-sm">Lab Tahap 3</a>
+          <a href="./pages/shared/tahap4-lab.html" class="btn bg-white/10 text-white hover:bg-white/20 border border-white/20 btn-sm">Lab Tahap 4</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500">
+    &copy; 2026 IHSANKU Web Edition · Dibangun dengan HTML, Tailwind CSS lokal, dan Vanilla JavaScript modular.
+  </footer>
+  <script src="./assets/js/config/env.js"></script>
+  <script src="./assets/js/constants/roles.js"></script>
+  <script src="./assets/js/constants/theme.js"></script>
+  <script src="./assets/js/data/mockData.js"></script>
+  <script src="./assets/js/utils/urlSafety.js"></script>
+  <script src="./assets/js/utils/formatters.js"></script>
+  <script src="./assets/js/utils/csvExport.js"></script>
+  <script src="./assets/js/utils/svgCharts.js"></script>
+  <script src="./assets/js/components/icons.js"></script>
+  <script src="./assets/js/services/storageService.js"></script>
+  <script src="./assets/js/services/notificationService.js"></script>
+  <script src="./assets/js/services/stateStore.js"></script>
+  <script src="./assets/js/services/syncQueue.js"></script>
+  <script src="./assets/js/services/authService.js"></script>
+  <script src="./assets/js/components/ui.js"></script>
+  <script src="./assets/js/components/layout.js"></script>
+  <script src="./assets/js/pages/index.js"></script>
+</body>
+</html>

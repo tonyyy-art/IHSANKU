@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id" data-base-path="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — IHSANKU Web</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-ihsanku.svg">
+  <link rel="stylesheet" href="../../assets/css/output.css">
+</head>
+<body data-page="login" class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+  <main class="w-full max-w-md space-y-4">
+    <div class="text-center mb-2">
+      <a href="../../index.html" class="inline-flex items-center gap-2.5">
+        <img src="../../assets/img/logo-ihsanku.svg" alt="IHSANKU" class="w-11 h-11 rounded-2xl">
+        <span class="text-2xl font-bold text-slate-900 tracking-tight">IHSANKU</span>
+      </a>
+      <p class="text-sm text-slate-500 mt-1">Sistem Informasi Pesantren Terpadu</p>
+    </div>
+
+    <div class="card p-6 sm:p-7 space-y-5">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">Masuk ke Akun Anda</h1>
+        <p class="text-xs text-slate-500 mt-1">Gunakan email atau NIS/NIP dari halaman akun demo.</p>
+      </div>
+
+      <div id="login-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-medium text-rose-700" role="alert"></div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="login-identifier" class="form-label">Email / ID / Role</label>
+          <input id="login-identifier" type="text" class="input-field" placeholder="mis. santri@ihsanku.sch.id" autocomplete="username" required>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="login-password" class="form-label mb-0">Kata Sandi</label>
+            <a href="./forgot-password.html" class="text-xs font-semibold text-teal-700 hover:underline">Lupa sandi?</a>
+          </div>
+          <div class="relative">
+            <input id="login-password" type="password" class="input-field pr-20" placeholder="Password123!" autocomplete="current-password" required>
+            <button type="button" id="toggle-password" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1">Lihat</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full py-3">Masuk Sekarang</button>
+      </form>
+
+      <div class="pt-4 border-t border-slate-100 space-y-2.5">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Isi Cepat Akun Demo:</p>
+        <div id="quick-demo-chips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+
+    <div class="text-center space-y-2 text-xs">
+      <a href="./demo-accounts.html" class="inline-flex items-center justify-center btn-secondary w-full">Lihat Halaman Akun Demo Lengkap (5 Role)</a>
+      <p><a href="../../index.html" class="text-slate-500 hover:text-teal-700">← Kembali ke Beranda</a></p>
+    </div>
+  </main>
+  <script src="../../assets/js/config/env.js"></script>
+  <script src="../../assets/js/constants/roles.js"></script>
+  <script src="../../assets/js/constants/theme.js"></script>
+  <script src="../../assets/js/data/mockData.js"></script>
+  <script src="../../assets/js/utils/urlSafety.js"></script>
+  <script src="../../assets/js/utils/formatters.js"></script>
+  <script src="../../assets/js/utils/csvExport.js"></script>
+  <script src="../../assets/js/utils/svgCharts.js"></script>
+  <script src="../../assets/js/components/icons.js"></script>
+  <script src="../../assets/js/services/storageService.js"></script>
+  <script src="../../assets/js/services/notificationService.js"></script>
+  <script src="../../assets/js/services/stateStore.js"></script>
+  <script src="../../assets/js/services/syncQueue.js"></script>
+  <script src="../../assets/js/services/authService.js"></script>
+  <script src="../../assets/js/components/ui.js"></script>
+  <script src="../../assets/js/components/layout.js"></script>
+  <script src="../../assets/js/pages/auth.js"></script>
+</body>
+</html>
