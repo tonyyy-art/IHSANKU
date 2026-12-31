@@ -1,7 +1,7 @@
 {
-  "name": "app-ihsanku-web",
+  "name": "app-Ihsanku pondok-web",
   "version": "1.0.0",
-  "description": "APP-IHSANKU versi web menggunakan HTML, Tailwind CSS lokal (tanpa CDN), dan Vanilla JavaScript modular.",
+  "description": "APP-Ihsanku pondok versi web menggunakan HTML, Tailwind CSS lokal (tanpa CDN), dan Vanilla JavaScript modular.",
   "private": true,
   "scripts": {
     "build:css": "tailwindcss -i ./src/css/input.css -o ./assets/css/output.css --minify",

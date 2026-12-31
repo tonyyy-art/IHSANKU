@@ -1,8 +1,8 @@
-# APP-IHSANKU — Web Edition (HTML, Tailwind CSS Lokal & JavaScript)
+# APP-Ihsanku pondok — Web Edition (HTML, Tailwind CSS Lokal & JavaScript)
 
-Rekonstruksi versi web dari struktur aplikasi **APP-IHSANKU** menggunakan **HTML5**, **Tailwind CSS v3 lokal (TANPA CDN)**, dan **Vanilla JavaScript modular** dengan pemisahan folder yang rapi.
+Rekonstruksi versi web dari struktur aplikasi **APP-Ihsanku pondok** menggunakan **HTML5**, **Tailwind CSS v3 lokal (TANPA CDN)**, dan **Vanilla JavaScript modular** dengan pemisahan folder yang rapi.
 
-> **Catatan Sumber & Data:** Karena arsip `APP-IHSANKU.zip` yang diberikan berupa metadata dan daftar struktur direktori (tanpa isi file sumber seperti `constants/colors.ts` atau `data/mockData.ts`), palet warna, teks antarmuka, dan data contoh di versi web ini menggunakan *mock data* representatif yang memetakan seluruh role dan layar asli. Anda dapat mengganti token warna di `tailwind.config.js` dan data dummy di `assets/js/data/mockData.js`.
+> **Catatan Sumber & Data:** Karena arsip `APP-Ihsanku pondok.zip` yang diberikan berupa metadata dan daftar struktur direktori (tanpa isi file sumber seperti `constants/colors.ts` atau `data/mockData.ts`), palet warna, teks antarmuka, dan data contoh di versi web ini menggunakan *mock data* representatif yang memetakan seluruh role dan layar asli. Anda dapat mengganti token warna di `tailwind.config.js` dan data dummy di `assets/js/data/mockData.js`.
 
 ## Cara Menjalankan
 
