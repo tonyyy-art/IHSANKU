@@ -1,78 +1,317 @@
-# APP-Ihsanku pondok — Web Edition (HTML, Tailwind CSS Lokal & JavaScript)
+# INSANKU-Pondok — Sistem Informasi Manajemen Pondok Pesantren
 
-Rekonstruksi versi web dari struktur aplikasi **APP-Ihsanku pondok** menggunakan **HTML5**, **Tailwind CSS v3 lokal (TANPA CDN)**, dan **Vanilla JavaScript modular** dengan pemisahan folder yang rapi.
+INSANKU-Pondok adalah aplikasi web demonstrasi untuk membantu menggambarkan pengelolaan informasi dan aktivitas pondok pesantren. Aplikasi menyediakan antarmuka berdasarkan lima peran pengguna: **Santri, Wali Santri, Ustadz, Musyrif, dan Pimpinan**.
 
-> **Catatan Sumber & Data:** Karena arsip `APP-Ihsanku pondok.zip` yang diberikan berupa metadata dan daftar struktur direktori (tanpa isi file sumber seperti `constants/colors.ts` atau `data/mockData.ts`), palet warna, teks antarmuka, dan data contoh di versi web ini menggunakan *mock data* representatif yang memetakan seluruh role dan layar asli. Anda dapat mengganti token warna di `tailwind.config.js` dan data dummy di `assets/js/data/mockData.js`.
+Versi dalam repositori ini menggunakan **HTML5, CSS hasil build Tailwind CSS lokal, dan Vanilla JavaScript**. Data contoh serta perubahan selama simulasi disimpan pada `localStorage` browser. Versi ini belum menggunakan backend atau basis data server.
 
-## Cara Menjalankan
+## Daftar Isi
 
-### 1. Pratinjau Langsung (Tanpa Install Node.js)
-File `assets/css/output.css` sudah dibundel secara lokal (berisi seluruh class utility yang digunakan di proyek ini tanpa CDN). Anda cukup membuka `index.html` langsung di browser atau melalui VS Code **Live Server**.
+- [Fitur](#fitur)
+- [Teknologi](#teknologi)
+- [Persyaratan](#persyaratan)
+- [Menjalankan Aplikasi](#menjalankan-aplikasi)
+- [Akun Demo](#akun-demo)
+- [Panduan Fitur Berdasarkan Peran](#panduan-fitur-berdasarkan-peran)
+- [Struktur Direktori](#struktur-direktori)
+- [Arsitektur JavaScript](#arsitektur-javascript)
+- [Penyimpanan Data](#penyimpanan-data)
+- [Konfigurasi](#konfigurasi)
+- [Batasan Versi Demo](#batasan-versi-demo)
+- [Pengembangan Lanjutan](#pengembangan-lanjutan)
 
-### 2. Build Ulang Tailwind CSS Secara Lokal (Tanpa CDN)
-Pastikan Node.js dan npm sudah terpasang, lalu jalankan perintah berikut di root folder proyek:
+## Fitur
 
-```bash
-npm install
-npm run build:css
-```
+### Santri
+- Dashboard ringkasan informasi santri.
+- Cashless dan simulasi transaksi.
+- Kartu identitas santri dengan tampilan kode QR.
+- Perpustakaan, pencarian buku, peminjaman, dan pengembalian simulasi.
 
-Untuk mode pengembangan (auto-rebuild setiap kali HTML/JS/CSS berubah):
+### Wali Santri
+- Dashboard dan profil anak.
+- Informasi akademik dan tahfidz.
+- Informasi kedisiplinan dan kesehatan.
+- Notifikasi.
+- Informasi tagihan, detail pembayaran, dan riwayat pembayaran simulasi.
 
-```bash
-npm run watch:css
-```
+### Ustadz
+- Dashboard pengajar.
+- Daftar dan detail santri.
+- Pencatatan presensi dan riwayat presensi.
+- Pengelolaan nilai.
+- Pencatatan tahfidz dan riwayat tahfidz.
+- Riwayat aktivitas.
 
-## Akun Demo Setiap Role
+### Musyrif
+- Dashboard pemantauan.
+- Daftar dan detail santri.
+- Patroli LBS/checkpoint.
+- Pengelolaan perizinan, pengajuan izin, dan riwayat perizinan.
+- Pencatatan pelanggaran.
 
-Buka `pages/auth/demo-accounts.html` untuk masuk sekali klik atau menyalin kredensial.
+### Pimpinan
+- Dashboard ringkasan pesantren.
+- Laporan akademik.
+- Laporan administrasi.
+- Rekap presensi.
+- Rekap keuangan.
+- Rekap data santri.
+- Ekspor laporan ke CSV pada halaman yang menyediakan tombol ekspor.
 
-| Role | Nama Persona | ID / Login | Email | Password |
-| :--- | :--- | :--- | :--- | :--- |
-| **Santri** | Muhammad Raihan Saputra | NIS: `20261001` | `santri@ihsanku.sch.id` | `Password123!` |
-| **Wali Santri** | Hendra Saputra | ID: `WL-2026-001` | `wali@ihsanku.sch.id` | `Password123!` |
-| **Ustadz** | Ustadz Ahmad Fauzi, S.Pd.I. | NIP: `UST-2019-014` | `ustadz@ihsanku.sch.id` | `Password123!` |
-| **Musyrif** | Ustadz Ridwan Hakim | ID: `MSR-2021-007` | `musyrif@ihsanku.sch.id` | `Password123!` |
-| **Pimpinan** | K.H. Dr. Hasanuddin Mansur | Kode: `PMP-2015-001` | `pimpinan@ihsanku.sch.id` | `Password123!` |
+## Teknologi
 
-## Struktur Folder
+| Teknologi | Kegunaan |
+|---|---|
+| HTML5 | Struktur halaman dan antarmuka |
+| Tailwind CSS lokal | Styling antarmuka; file CSS hasil build tersedia di proyek |
+| Vanilla JavaScript | Interaksi, navigasi, autentikasi demo, dan logika halaman |
+| Browser `localStorage` | Penyimpanan data simulasi pada browser |
+| SVG | Ikon, grafik, dan elemen visual |
+| CSV | Ekspor data laporan |
+
+Aplikasi tidak memerlukan framework JavaScript seperti React atau Vue untuk dijalankan.
+
+## Persyaratan
+
+Untuk membuka versi demo:
+- Browser modern (Chrome, Edge, Firefox, atau browser lain yang mendukung JavaScript).
+- Seluruh folder dan file proyek harus tetap berada dalam struktur direktori yang sama.
+
+Node.js tidak diperlukan untuk sekadar menjalankan website karena file CSS hasil build sudah disertakan.
+
+## Menjalankan Aplikasi
+
+### Opsi 1 — Membuka langsung
+
+1. Unduh atau salin folder proyek.
+2. Ekstrak arsip ZIP jika proyek masih berbentuk arsip.
+3. Buka folder proyek.
+4. Jalankan `index.html` menggunakan browser.
+5. Pada halaman awal, pilih **Masuk** atau **Akun Demo**.
+
+### Opsi 2 — Menggunakan Visual Studio Code dan Live Server
+
+1. Buka folder proyek melalui Visual Studio Code.
+2. Pasang ekstensi **Live Server** jika belum tersedia.
+3. Klik kanan `index.html`.
+4. Pilih **Open with Live Server**.
+5. Website akan terbuka pada alamat localhost yang disediakan Live Server.
+
+Penggunaan localhost disarankan apabila browser membatasi fitur tertentu saat halaman dibuka melalui skema `file://`, misalnya akses lokasi.
+
+### Catatan proses build CSS
+
+Arsip proyek ini menyertakan `assets/css/output.css` sehingga website dapat dijalankan tanpa proses build. File `src/css/input.css` disertakan sebagai sumber CSS.
+
+Pada arsip yang didokumentasikan, berkas `package.json`, `tailwind.config.js`, dan `postcss.config.js` tidak tersedia. Karena itu, perintah `npm install`, `npm run build:css`, atau `npm run watch:css` belum dapat dijalankan dari arsip ini sebelum konfigurasi proyek Node.js/Tailwind tersebut ditambahkan.
+
+## Akun Demo
+
+Buka halaman `pages/auth/demo-accounts.html` untuk melihat akun demo dan menggunakan pilihan masuk yang tersedia.
+
+| Peran | Email | ID / Identitas | Kata sandi |
+|---|---|---|---|
+| Santri | `santri@ihsanku.sch.id` | `20261001` | `Password123!` |
+| Wali Santri | `wali@ihsanku.sch.id` | `WL-2026-001` | `Password123!` |
+| Ustadz | `ustadz@ihsanku.sch.id` | `UST-2019-014` | `Password123!` |
+| Musyrif | `musyrif@ihsanku.sch.id` | `MSR-2021-007` | `Password123!` |
+| Pimpinan | `pimpinan@ihsanku.sch.id` | `PMP-2015-001` | `Password123!` |
+
+**Penting:** akun dan kata sandi di atas hanya untuk demonstrasi. Jangan gunakan kredensial demo untuk layanan produksi atau data nyata.
+
+## Panduan Fitur Berdasarkan Peran
+
+1. Buka website melalui `index.html`.
+2. Masuk menggunakan akun demo sesuai peran.
+3. Setelah login, sistem menampilkan halaman dan navigasi yang sesuai dengan peran akun.
+4. Pilih menu melalui navigasi aplikasi.
+5. Untuk fitur yang menyediakan formulir, lengkapi data lalu gunakan tombol simpan/kirim yang tersedia.
+6. Gunakan menu keluar/logout untuk mengakhiri sesi.
+
+Nama menu dapat mengikuti label yang ditampilkan pada antarmuka website.
+
+## Struktur Direktori
 
 ```text
 ihsanku-web/
-├── package.json              # Script build Tailwind CSS CLI lokal (tanpa CDN)
-├── tailwind.config.js        # Konfigurasi token warna, font, shadow
-├── postcss.config.js         # Konfigurasi PostCSS
+├── index.html
 ├── .env.example
 ├── .gitignore
 ├── README.md
-├── index.html                # Landing page & onboarding interaktif
 ├── src/
 │   └── css/
-│       └── input.css         # Sumber @tailwind directives & komponen CSS
+│       └── input.css
 ├── assets/
 │   ├── css/
-│   │   └── output.css        # CSS hasil build lokal (offline-ready)
+│   │   └── output.css
 │   ├── img/
-│   │   └── logo-ihsanku.svg  # Logo vektor lokal
+│   │   └── logo-ihsanku.svg
 │   └── js/
-│       ├── config/env.js
-│       ├── constants/        # roles.js, theme.js
-│       ├── data/             # mockData.js
-│       ├── utils/            # formatters, urlSafety, csvExport, svgCharts
-│       ├── services/         # storage, auth, syncQueue, stateStore, notification
-│       ├── components/       # icons, ui, layout (Sidebar, Header, BottomNav)
-│       └── pages/            # Controller per role (index, auth, santri, wali, ustadz, musyrif, pimpinan, sharedLab)
+│       ├── config/
+│       │   └── env.js
+│       ├── constants/
+│       │   ├── roles.js
+│       │   └── theme.js
+│       ├── data/
+│       │   └── mockData.js
+│       ├── utils/
+│       │   ├── csvExport.js
+│       │   ├── formatters.js
+│       │   ├── svgCharts.js
+│       │   └── urlSafety.js
+│       ├── services/
+│       │   ├── authService.js
+│       │   ├── notificationService.js
+│       │   ├── stateStore.js
+│       │   ├── storageService.js
+│       │   └── syncQueue.js
+│       ├── components/
+│       │   ├── icons.js
+│       │   ├── layout.js
+│       │   └── ui.js
+│       └── pages/
+│           ├── auth.js
+│           ├── index.js
+│           ├── musyrif.js
+│           ├── pimpinan.js
+│           ├── santri.js
+│           ├── sharedLab.js
+│           ├── ustadz.js
+│           └── wali.js
 └── pages/
-    ├── auth/                 # login, forgot-password, demo-accounts (3)
-    ├── santri/               # dashboard, cashless, identity-card, library (4)
-    ├── wali/                 # dashboard, child-profile, academic, tahfidz, discipline, health, notifications, payments, payment-detail, payment-history (10)
-    ├── ustadz/               # dashboard, students, student-detail, attendance, attendance-history, grades, tahfidz, tahfidz-history, history (9)
-    ├── musyrif/              # dashboard, students, student-detail, patrol-lbs, permissions, permission-request, permission-history, violations (8)
-    ├── pimpinan/             # dashboard, reports, academic-reports, admin-reports, attendance-summary, finance-summary, student-summary (7)
-    └── shared/               # tahap3-lab, tahap4-lab (2)
+    ├── auth/
+    │   ├── demo-accounts.html
+    │   ├── forgot-password.html
+    │   └── login.html
+    ├── santri/
+    │   ├── cashless.html
+    │   ├── dashboard.html
+    │   ├── identity-card.html
+    │   └── library.html
+    ├── wali/
+    │   ├── academic.html
+    │   ├── child-profile.html
+    │   ├── dashboard.html
+    │   ├── discipline.html
+    │   ├── health.html
+    │   ├── notifications.html
+    │   ├── payment-detail.html
+    │   ├── payment-history.html
+    │   ├── payments.html
+    │   └── tahfidz.html
+    ├── ustadz/
+    │   ├── attendance-history.html
+    │   ├── attendance.html
+    │   ├── dashboard.html
+    │   ├── grades.html
+    │   ├── history.html
+    │   ├── student-detail.html
+    │   ├── students.html
+    │   ├── tahfidz-history.html
+    │   └── tahfidz.html
+    ├── musyrif/
+    │   ├── dashboard.html
+    │   ├── patrol-lbs.html
+    │   ├── permission-history.html
+    │   ├── permission-request.html
+    │   ├── permissions.html
+    │   ├── student-detail.html
+    │   ├── students.html
+    │   └── violations.html
+    ├── pimpinan/
+    │   ├── academic-reports.html
+    │   ├── admin-reports.html
+    │   ├── attendance-summary.html
+    │   ├── dashboard.html
+    │   ├── finance-summary.html
+    │   ├── reports.html
+    │   └── student-summary.html
+    └── shared/
+        ├── tahap3-lab.html
+        └── tahap4-lab.html
 ```
 
-## Catatan Keamanan & Fitur Lokal
-- **Zero CDN:** Tidak memuat `cdn.tailwindcss.com`, Google Fonts eksternal, CDN ikon, CDN grafik, maupun API eksternal.
-- **Berfungsi di `file://` dan `http://`:** Seluruh skrip menggunakan path relatif dan namespace global `window.IHSANKU` sehingga tidak terkena blokir CORS ES Module saat dibuka langsung.
-- **Persistensi Lokal:** Perubahan presensi, nilai, tahfidz, perizinan, pelanggaran, peminjaman buku, cashless, dan pembayaran tersimpan di `localStorage` dan dapat di-reset melalui tombol **Reset Data Demo** di halaman Akun Demo.
+## Arsitektur JavaScript
+
+Kode JavaScript dipisahkan berdasarkan tanggung jawab agar lebih mudah dirawat.
+
+| Direktori / File | Tanggung jawab |
+|---|---|
+| `config/env.js` | Konfigurasi dasar aplikasi dan helper URL |
+| `constants/roles.js` | Definisi role, urutan role, navigasi, dan status |
+| `constants/theme.js` | Konstanta tema |
+| `data/mockData.js` | Data contoh dan state awal |
+| `services/authService.js` | Login demo, sesi, logout, dan pemeriksaan role |
+| `services/storageService.js` | Membaca, menyimpan, dan mengelola data browser |
+| `services/stateStore.js` | Pengelolaan state aplikasi |
+| `services/syncQueue.js` | Simulasi antrean sinkronisasi |
+| `services/notificationService.js` | Pengelolaan notifikasi pada sisi aplikasi |
+| `components/` | Komponen antarmuka, ikon, layout, dan navigasi |
+| `pages/` | Logika halaman berdasarkan role |
+| `utils/` | Format data, keamanan URL, grafik SVG, dan ekspor CSV |
+
+Halaman HTML memuat file JavaScript yang diperlukan melalui tag `<script>`. Modul-modul tersebut menggunakan namespace global `window.IHSANKU`.
+
+## Penyimpanan Data
+
+Versi demo menggunakan `localStorage` pada browser. Data simulasi yang diubah pengguna dapat tetap tersedia ketika halaman dimuat ulang pada browser dan perangkat yang sama.
+
+Hal-hal yang perlu diperhatikan:
+- Data lokal pada satu browser tidak otomatis tersedia pada browser atau perangkat lain.
+- Menghapus data situs/browser dapat menghapus data simulasi.
+- Mode privat/incognito dapat memiliki perilaku penyimpanan berbeda.
+- Mekanisme antrean sinkronisasi pada versi ini merupakan simulasi, bukan integrasi server.
+
+### Reset data demo
+
+Halaman Akun Demo menyediakan kontrol **Reset Data Demo**. Gunakan kontrol tersebut untuk mengembalikan data simulasi ke kondisi awal. Tindakan reset dapat menghapus perubahan yang sebelumnya dilakukan pada browser.
+
+## Konfigurasi
+
+File `.env.example` disediakan sebagai contoh variabel untuk rencana integrasi API. Namun, file `.env` tidak dibaca langsung oleh browser dan tidak otomatis mengubah konfigurasi aplikasi statis ini.
+
+Konfigurasi runtime saat ini berada di:
+
+```text
+assets/js/config/env.js
+```
+
+Nilai konfigurasi yang digunakan pada versi demo antara lain:
+- `APP_NAME`: nama aplikasi.
+- `APP_SUBTITLE`: deskripsi singkat aplikasi.
+- `VERSION`: versi aplikasi web.
+- `USE_MOCK_API`: penanda penggunaan data simulasi.
+- `STORAGE_PREFIX`: awalan key penyimpanan pada localStorage.
+- `BASE_PATH`: dasar path untuk resolusi URL.
+- `OFFLINE_SYNC_SIMULATION`: penanda simulasi sinkronisasi offline.
+
+Untuk mengubah perilaku aplikasi, sesuaikan file konfigurasi JavaScript tersebut. Jangan menaruh password, token rahasia, atau kredensial layanan privat di kode frontend karena nilai JavaScript dapat dilihat pengguna browser.
+
+## Batasan Versi Demo
+
+- Aplikasi menggunakan data contoh/mock data.
+- Belum terdapat backend dan basis data server yang terhubung.
+- Login merupakan autentikasi demonstrasi, bukan autentikasi produksi.
+- Data perubahan disimpan secara lokal di browser.
+- Fitur pembayaran, cashless, QR, dan alur transaksi merupakan simulasi; bukan pemrosesan pembayaran nyata.
+- Antrean sinkronisasi offline merupakan simulasi.
+- Data dan akses belum dirancang untuk menangani kebutuhan keamanan, audit, dan privasi operasional pesantren sesungguhnya.
+
+## Pengembangan Lanjutan
+
+Sebelum digunakan secara operasional, pengembangan yang disarankan:
+
+1. Menyediakan backend API dan basis data terpusat.
+2. Mengganti autentikasi demo dengan autentikasi server yang aman.
+3. Menerapkan otorisasi role di backend, bukan hanya menyembunyikan menu di frontend.
+4. Menambahkan validasi input dan pencatatan audit aktivitas.
+5. Mengintegrasikan layanan pembayaran resmi jika diperlukan.
+6. Mengatur perlindungan data pribadi santri dan wali.
+7. Menambahkan pengujian, backup, dan pemulihan data.
+8. Menyiapkan konfigurasi build Tailwind dan `package.json` apabila proses kompilasi CSS ingin dikelola melalui npm.
+
+---
+
+**INSANKU-Pondok**  
+Sistem Informasi Manajemen Pondok Pesantren  
+Dokumentasi untuk versi web demonstrasi.
